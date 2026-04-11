@@ -8,7 +8,7 @@ if __name__ == "__main__":
 
     # 开始训练
     model.train(
-        data="fruit_v2.yaml",
+        data="fruit_init.yaml",
         epochs=150,           # 提高训练上限
         patience=50,          # 搭配早停机制，防止过拟合
         imgsz=640,            # 保持标准分辨率
@@ -17,7 +17,7 @@ if __name__ == "__main__":
         workers=4,            # 开启 4 个子进程加载数据，彻底喂饱显卡
         device=0,             # 强制指定第一张显卡运行
         save_period=10,       # 每 10 轮保存一次权重，防止意外断电白跑
-        name="v11n_GhostNet_SimAM_WIoU",
+        name="v11n_GhostNet_SimAM_WIoU_ds1",
     )
 
 # if __name__ == "__main__":
