@@ -133,7 +133,7 @@ class BboxLoss(nn.Module):
         # iou = bbox_iou(pred_bboxes[fg_mask], target_bboxes[fg_mask], xywh=False, CIoU=True)
         # loss_iou = ((1.0 - iou) * weight).sum() / target_scores_sum
 
-        ############################ 使用 WIoU v3 损失替换原本的 CIoU 损失 ############################
+        # ==================== 使用 WIoU v3 损失替换原本的 CIoU 损失 ====================
         # 1. 获取 iou 和 距离惩罚项 dist
         iou, dist = bbox_iou(pred_bboxes[fg_mask], target_bboxes[fg_mask], xywh=False, WIoU=True)
 
@@ -160,16 +160,15 @@ class BboxLoss(nn.Module):
         # 7. 计算单个预测框的 WIoU v3 Loss
         wiou_loss = l_iou * dist * r
 
-        # 👇👇👇 添加这三行验证代码 👇👇👇
+        # 验证 WIoU 生效
         if not hasattr(self, "_printed_wiou_success"):
-            print("\n🚀 [验证成功] 恭喜！WIoU v3 动态聚焦机制已成功激活并接管 Loss 计算！\n")
+            print("\nWIoU v3 动态聚焦机制已激活并接管 Loss 计算\n")
             self._printed_wiou_success = True
-        # 👆👆👆 ==================== 👆👆👆
 
         # 8. 【关键融合】套用官方原本的加权 (weight) 和归一化 (target_scores_sum) 机制
         loss_iou = (wiou_loss * weight).sum() / target_scores_sum
 
-        ############################ 使用 WIoU v3 损失替换原本的 CIoU 损失 ############################
+        # ==================== 使用 WIoU v3 损失替换原本的 CIoU 损失 ====================
 
         # DFL loss
         if self.dfl_loss:

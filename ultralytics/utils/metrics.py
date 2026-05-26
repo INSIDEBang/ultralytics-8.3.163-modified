@@ -161,12 +161,12 @@ def bbox_iou(
                     alpha = v / (v - iou + (1 + eps))
                 return iou - (rho2 / c2 + v * alpha)  # CIoU
             
-            # 👇👇👇 WIoU v3 专用逻辑 👇👇👇
+            # ==================== WIoU v3 专用逻辑 ====================
             elif WIoU:
                 dist = torch.exp(rho2 / c2)
                 # v3 必须返回原始 iou 和 dist 两个值，交给外面的 loss.py 去做动态计算
                 return iou, dist
-            # 👆👆👆 ==================== 👆👆👆
+            # ==================== WIoU v3 专用逻辑 ====================
 
             return iou - rho2 / c2  # DIoU (如果不是 CIoU 也不是 WIoU，那就执行原版的 DIoU)
             
